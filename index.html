@@ -1,0 +1,37 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+body{margin:0;padding:16px 16px 90px;font-family:sans-serif;background:#0d2d5a;color:#fff}
+.c{background:#fff;color:#123;border-radius:16px;padding:18px;margin:0 0 14px}
+.big{font-size:40px;font-weight:700}
+button{width:100%;border:0;border-radius:12px;padding:14px;font-size:17px;background:#0b7d5a;color:#fff}
+input{width:100%;box-sizing:border-box;padding:13px;font-size:17px;margin-bottom:10px;border:1px solid #ccd;border-radius:10px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#081c3a}
+nav button{background:none;font-size:13px;padding:18px 2px;color:#9ab}
+nav button.on{color:#6cf;font-weight:700}
+section{display:none}section.on{display:block}
+</style></head><body>
+<section class="on"><div class="c">ব্যালেন্স<div class="big"><span class="bal">0</span> ৳</div></div>
+<div class="c">টাস্ক শেষ করে পুরস্কার নিন। কোনো ডিপোজিট বা ফি লাগে না।</div></section>
+<section><div class="c"><p>চ্যানেল জয়েন টাস্ক</p><button onclick="send('task')">টাস্ক দেখুন</button></div></section>
+<section><div class="c">সমস্যা হলে অ্যাডমিনকে মেসেজ করুন।<p><button onclick="help()">অ্যাডমিনকে মেসেজ</button></p></div></section>
+<section><div class="c"><p>সর্বনিম্ন ৫০ টাকা। পুরো ব্যালেন্স তোলা হবে।</p>
+<input id="num" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX">
+<button onclick="pay()">উইথড্র করুন</button><p id="msg"></p></div></section>
+<section><div class="c">আইডি: <b id="uid"></b><br>ব্যালেন্স: <span class="bal">0</span> ৳</div>
+<div class="c"><button onclick="send('refer')">আমার রেফার লিংক</button></div></section>
+<nav><button class="on">🏠<br>হোম</button><button>📋<br>টাস্ক</button><button>❓<br>সাপোর্ট</button><button>💳<br>উইথড্র</button><button>👤<br>প্রোফাইল</button></nav>
+<script>
+const ADMIN="your_username"; // @ ছাড়া নিজের ইউজারনেম
+const tg=window.Telegram.WebApp; tg.ready(); tg.expand();
+const q=new URLSearchParams(location.search);
+document.querySelectorAll('.bal').forEach(e=>e.textContent=q.get('b')||0);
+document.getElementById('uid').textContent=q.get('id')||'-';
+const tabs=document.querySelectorAll('nav button'),pages=document.querySelectorAll('section');
+tabs.forEach((b,i)=>b.onclick=()=>tabs.forEach((x,j)=>{x.classList.toggle('on',i==j);pages[j].classList.toggle('on',i==j)}));
+function send(d){tg.sendData(d)}
+function help(){tg.openTelegramLink('https://t.me/'+ADMIN)}
+function pay(){const n=document.getElementById('num').value;
+ if(/^\d{11}$/.test(n))send('withdraw:'+n);else document.getElementById('msg').textContent='১১ সংখ্যার নম্বর দিন'}
+</script></body></html>
